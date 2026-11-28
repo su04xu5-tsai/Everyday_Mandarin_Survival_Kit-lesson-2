@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>第 2 课：我们星期六几点见面？ — 互动有声中文教材</title>
+  <style>
+    :root {
+      --bg: #faf8f4;
+      --card: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e0d8;
+      --accent: #c23b2b;
+      --accent-soft: #fdf0ee;
+      --jade: #1f7a63;
+      --jade-soft: #eaf6f2;
+      --amber: #b45309;
+      --amber-soft: #fef6e7;
+      --shadow: 0 6px 24px rgba(31, 41, 55, 0.06);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 18px 80px;
+    }
+
+    /* Sticky Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 248, 244, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+    .toolbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .nav-pills a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      transition: all 0.15s;
+    }
+    .nav-pills a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .controls-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .toggle-btn, .speed-btn {
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      transition: all 0.15s;
+    }
+    .toggle-btn.active, .speed-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .speed-group {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--card);
+    }
+    .speed-btn {
+      border: none;
+      border-radius: 0;
+      padding: 6px 10px;
+    }
+
+    /* Hero Card */
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-top: 16px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      align-items: stretch;
+    }
+    @media (max-width: 780px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+    .hero-text {
+      padding: 28px 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      line-height: 1.25;
+    }
+    .hero .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      margin: 0 0 16px;
+    }
+    .objectives {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+      color: #374151;
+    }
+    .objectives li { margin-bottom: 4px; }
+    .hero-img {
+      position: relative;
+      min-height: 240px;
+      background: #f3ede4;
+    }
+    .hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Sections */
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-top: 22px;
+      box-shadow: var(--shadow);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Display Visibility Toggles */
+    body.hide-pinyin .pinyin { display: none !important; }
+    body.hide-english .english { display: none !important; }
+
+    .pinyin {
+      color: var(--accent);
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+    }
+    .english {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Audio Buttons */
+    .play-btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+      flex-shrink: 0;
+    }
+    .play-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .play-btn.playing {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .play-btn.primary {
+      background: var(--jade);
+      color: #fff;
+      border-color: var(--jade);
+    }
+    .play-btn.primary:hover {
+      background: #17614e;
+    }
+
+    /* Warmup cards */
+    .warmup-list {
+      display: grid;
+      gap: 12px;
+    }
+    .warmup-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fcfbf9;
+    }
+    .zh-main {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Dialogue Lines */
+    .dialogue-block {
+      margin-bottom: 26px;
+    }
+    .dialogue-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f8f5ef;
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+    .dialogue-bar audio {
+      height: 34px;
+      max-width: 280px;
+    }
+    .line-list {
+      display: grid;
+      gap: 10px;
+    }
+    .line-card {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      transition: all 0.2s;
+    }
+    .line-card.active-line {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: 0 2px 12px rgba(194, 59, 43, 0.1);
+    }
+    .speaker-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+    .role-waiter { background: #e0f2fe; color: #0369a1; }
+    .role-david { background: #fef3c7; color: #92400e; }
+    .role-xiaomei { background: #fce7f3; color: #9d174d; }
+
+    .tip-box {
+      background: var(--amber-soft);
+      border-left: 4px solid var(--amber);
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-top: 14px;
+    }
+
+    /* Flashcards & Vocab */
+    .mode-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .mode-switch button {
+      border: none;
+      background: #fff;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mode-switch button.active {
+      background: var(--ink);
+      color: #fff;
+    }
+    .flashcard-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .flashcard {
+      width: 100%;
+      max-width: 480px;
+      min-height: 230px;
+      background: #fffdf9;
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      user-select: none;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .flashcard:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .fc-word { font-size: 42px; font-weight: 700; margin-bottom: 8px; }
+    .fc-hint { font-size: 12px; color: var(--muted); margin-top: 10px; }
+    .fc-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th { background: #f8f5ef; font-weight: 700; }
+
+    .bonus-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .bonus-chip {
+      border: 1px solid var(--border);
+      background: #fcfbf9;
+      border-radius: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s;
+    }
+    .bonus-chip:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+    /* Grammar */
+    .grammar-grid {
+      display: grid;
+      gap: 16px;
+    }
+    .grammar-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      background: #fcfbf9;
+    }
+    .grammar-card h3 {
+      margin: 0 0 8px;
+      font-size: 16.5px;
+      color: var(--accent);
+    }
+    .ex-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 8px;
+    }
+
+    /* Quiz */
+    .quiz-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      background: #fcfbf9;
+    }
+    .quiz-box h3 { margin-top: 0; font-size: 16px; }
+    .quiz-item { margin-bottom: 12px; }
+    select {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .tile-bank, .tile-answer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      min-height: 38px;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px dashed #cbd5e1;
+      background: #fff;
+      margin-top: 6px;
+    }
+    .tile-answer { border-style: solid; background: #fffdf9; }
+    .word-tile {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f3f4f6;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .word-tile:hover { border-color: var(--accent); }
+    .feedback { font-size: 13px; font-weight: 700; margin-top: 6px; }
+    .feedback.ok { color: var(--jade); }
+    .feedback.err { color: var(--accent); }
+
+    /* Interactive Menu Simulator */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 10px;
+    }
+    .dish-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .order-summary {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--jade-soft);
+      border: 1px solid #b7e2d6;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-inner">
+    <nav class="nav-pills">
+      <a href="#warmup">课前热身</a><a href="#dialogues">课文对话</a><a href="#vocab">生词闪卡</a><a href="#grammar">重点语法</a><a href="#quiz">互动练习</a>
+    </nav>
+    <div class="controls-group">
+      <div class="speed-group" title="语速控制">
+        <button class="speed-btn" data-rate="0.75" onclick="setSpeed(0.75, this)">0.75x 慢速</button>
+        <button class="speed-btn active" data-rate="1" onclick="setSpeed(1, this)">1.0x 正常</button>
+        <button class="speed-btn" data-rate="1.2" onclick="setSpeed(1.2, this)">1.2x 快速</button>
+      </div>
+      <button class="toggle-btn active" id="btn-pinyin" onclick="toggleLayer('hide-pinyin', this)">拼音</button>
+      <button class="toggle-btn active" id="btn-english" onclick="toggleLayer('hide-english', this)">英文</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <section class="hero"><div class="hero-grid">
+    <div class="hero-text">
+      <span class="badge">HSK 1–2 / TOCFL A1–A2 · 时间、日程与约见面</span>
+      <h1>第 2 课：我们星期六几点见面？</h1>
+      <p class="subtitle">Lesson 2: When Shall We Meet?</p>
+      <ul class="objectives">
+          <li>用「几月几号、星期几、几点」问答日期和时间</li>
+          <li>按「年→月→号→星期→点→分」的顺序说时间</li>
+          <li>用「……的时候」说明时间背景</li>
+          <li>用「……怎么样？」提议并敲定见面时间</li>
+      </ul>
+    </div>
+    <div class="hero-img"><img src="scene.jpg" alt="Lesson 2 scene illustration" /></div>
+  </div></section>
+
+  <section class="section" id="warmup">
+    <div class="section-head"><h2>☀️ 一、课前热身 (Warm-up)</h2><span class="english">Click the speaker button to listen and answer aloud</span></div>
+    <div class="warmup-list" id="warmup-list"></div>
+  </section>
+
+  <section class="section" id="dialogues">
+    <div class="section-head"><h2>💬 二、课文对话 (Dialogues)</h2><span class="english">Follow along with line-by-line highlighting</span></div>
+
+    <div class="dialogue-block">
+      <div class="dialogue-bar">
+        <div><strong>对话一：约时间 Making a Plan</strong><div class="english">大卫约小美星期六见面</div></div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button class="play-btn primary" id="seq-d1-btn" onclick="playSequence('d1')">▶ 逐句连播（同步高亮）</button>
+          <audio controls src="audio/dialogue_1_full.mp3"></audio>
+        </div>
+      </div>
+      <div class="line-list" id="d1-list"></div>
+    </div>
+
+    <div class="dialogue-block">
+      <div class="dialogue-bar">
+        <div><strong>对话二：朋友加入 A Friend Joins</strong><div class="english">小刚也想一起来</div></div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button class="play-btn primary" id="seq-d2-btn" onclick="playSequence('d2')">▶ 逐句连播（同步高亮）</button>
+          <audio controls src="audio/dialogue_2_full.mp3"></audio>
+        </div>
+      </div>
+      <div class="line-list" id="d2-list"></div>
+    </div>
+    <div class="tip-box"><strong>💡 语音小贴士：</strong>两个三声连读，前一个变二声：<strong>五点</strong> wǔ diǎn 实际读 <strong>wú diǎn</strong>。说 2:00 要用「两」：<strong>两点</strong>，不说「二点」。</div>
+  </section>
+
+  <section class="section" id="vocab">
+    <div class="section-head">
+      <h2>🗂️ 三、核心生词与闪卡 (Vocabulary)</h2>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <audio controls src="audio/vocab_all.mp3" style="height:34px;max-width:240px;"></audio>
+        <div class="mode-switch"><button class="active" id="btn-mode-card" onclick="switchVocabMode('card')">闪卡模式</button><button id="btn-mode-table" onclick="switchVocabMode('table')">词汇表</button></div>
+      </div>
+    </div>
+    <div id="vocab-card-view" class="flashcard-stage">
+      <div class="flashcard" onclick="flipCard()">
+        <div id="fc-front"><div class="fc-word" id="fc-word"></div><div class="pinyin" id="fc-pinyin-front"></div><div class="fc-hint">点击卡片查看释义与搭配 (Click to flip)</div></div>
+        <div id="fc-back" style="display:none;"><div class="fc-word" id="fc-word-back" style="font-size:30px;"></div><div class="pinyin" id="fc-pinyin-back" style="font-size:16px;"></div>
+          <div id="fc-pos" style="font-size:13px;color:var(--jade);font-weight:700;margin:4px 0;"></div>
+          <div class="english" id="fc-en" style="font-size:16px;color:var(--ink);font-weight:600;"></div>
+          <div id="fc-col" style="margin-top:8px;font-size:14px;color:#4b5563;"></div></div>
+      </div>
+      <div class="fc-controls">
+        <button class="play-btn" onclick="prevCard()">← 上一个</button>
+        <button class="play-btn primary" onclick="playCurrentCardAudio()">🔊 听发音</button>
+        <span id="fc-counter" style="font-size:13px;font-weight:700;min-width:56px;text-align:center;">1 / 22</span>
+        <button class="play-btn" onclick="nextCard()">下一个 →</button>
+        <button class="play-btn" onclick="shuffleCards()">🔀 随机排序</button>
+      </div>
+    </div>
+    <div id="vocab-table-view" style="display:none;overflow-x:auto;"><table>
+      <thead><tr><th>词语</th><th class="pinyin">拼音</th><th>词性</th><th class="english">英文解释</th><th>常用搭配</th><th>发音</th></tr></thead>
+      <tbody id="vocab-tbody"></tbody></table></div>
+    <div style="margin-top:20px;"><strong>✨ 补充词汇 (Bonus Words — 点击听发音)：</strong><div class="bonus-grid" id="bonus-grid"></div></div>
+  </section>
+
+  <section class="section" id="grammar">
+    <div class="section-head"><h2>📘 四、重点语法 (Grammar Notes)</h2><span class="english">Click speaker icons to hear natural example sentences</span></div>
+    <div class="grammar-grid" id="grammar-grid"></div>
+  </section>
+
+  <section class="section" id="quiz">
+    <div class="section-head"><h2>✍️ 五、互动练习与情境模拟 (Practice &amp; Role-Play)</h2><span class="english">Instant self-check exercises</span></div>
+    <div class="quiz-box"><h3>练习一：选词填空 Fill in the Blanks</h3><div id="ex1-container"></div>
+      <button class="play-btn primary" onclick="checkEx1()">检查答案</button><span id="ex1-result" class="feedback" style="margin-left:10px;"></span></div>
+    <div class="quiz-box"><h3>练习二：点击词块连词成句 (Sentence Reordering)</h3><div id="ex2-container"></div></div>
+    <div class="quiz-box"><h3>练习三：情景对话配对 (Dialogue Matching)</h3><div id="ex3-container"></div>
+      <button class="play-btn primary" onclick="checkEx3()">检查答案</button><span id="ex3-result" class="feedback" style="margin-left:10px;"></span></div>
+
+    <div class="quiz-box" style="background:#fff;">
+      <h3>练习四：约见面挑战 (Make a Plan)</h3>
+      <p style="font-size:14px;margin-top:0;"><strong>任务挑战：</strong>小美的行事历：星期六<strong>上午</strong>有课，<strong>下午三点</strong>有中文课，<strong>五点半</strong>以后有空。选出最自然的说法，约好见面！</p>
+      <div id="sc-container"></div>
+      <div style="margin-top:8px;"><span id="sc-score" class="feedback"></span></div>
+      <button class="play-btn" onclick="resetSc()">重新开始</button>
+    </div>
+  </section>
+</div>
+
+<script>
+
+  const TEXT = {"audio/warmup_01.mp3": "今天几月几号？今天星期几？", "audio/warmup_02.mp3": "现在几点？", "audio/warmup_03.mp3": "你星期六有时间吗？", "audio/d1_01.mp3": "小美，这个星期六你有时间吗？", "audio/d1_02.mp3": "有，星期六下午我有空。我们几点见面？", "audio/d1_03.mp3": "下午三点怎么样？", "audio/d1_04.mp3": "三点我有中文课。五点半怎么样？", "audio/d1_05.mp3": "五点半可以。星期六几号？", "audio/d1_06.mp3": "十二月五号。", "audio/d1_07.mp3": "好，十二月五号星期六，下午五点半。", "audio/d1_08.mp3": "好的，星期六见！", "audio/d2_01.mp3": "大卫，你什么时候有空？", "audio/d2_02.mp3": "星期六下午我有空。你呢？", "audio/d2_03.mp3": "我星期六上午有课，下午四点以后有空。", "audio/d2_04.mp3": "我和小美五点半见面。你也来，怎么样？", "audio/d2_05.mp3": "好！我们几点吃饭？", "audio/d2_06.mp3": "七点。吃饭的时候，我们聊天儿！", "audio/vocab_01.mp3": "时间", "audio/vocab_02.mp3": "星期", "audio/vocab_03.mp3": "点", "audio/vocab_04.mp3": "分", "audio/vocab_05.mp3": "半", "audio/vocab_06.mp3": "几", "audio/vocab_07.mp3": "月", "audio/vocab_08.mp3": "号", "audio/vocab_09.mp3": "今天", "audio/vocab_10.mp3": "明天", "audio/vocab_11.mp3": "上午", "audio/vocab_12.mp3": "下午", "audio/vocab_13.mp3": "晚上", "audio/vocab_14.mp3": "有空", "audio/vocab_15.mp3": "见面", "audio/vocab_16.mp3": "怎么样", "audio/vocab_17.mp3": "的时候", "audio/vocab_18.mp3": "什么时候", "audio/vocab_19.mp3": "课", "audio/vocab_20.mp3": "可以", "audio/vocab_21.mp3": "以后", "audio/vocab_22.mp3": "聊天儿", "audio/bonus_01.mp3": "星期一", "audio/bonus_02.mp3": "星期天", "audio/bonus_03.mp3": "周末", "audio/bonus_04.mp3": "早上", "audio/bonus_05.mp3": "中午", "audio/bonus_06.mp3": "昨天", "audio/bonus_07.mp3": "后天", "audio/bonus_08.mp3": "现在", "audio/grammar_01.mp3": "十二月五号，星期六。", "audio/grammar_02.mp3": "我们星期六下午五点半见面。", "audio/grammar_03.mp3": "现在是三点十分。", "audio/grammar_04.mp3": "我们几点见面？", "audio/grammar_05.mp3": "今天几月几号？", "audio/grammar_06.mp3": "明天星期几？", "audio/grammar_07.mp3": "吃饭的时候，我们聊天儿。", "audio/grammar_08.mp3": "上课的时候，我们说中文。", "audio/grammar_09.mp3": "你有空的时候，我们见面。", "audio/grammar_10.mp3": "下午三点怎么样？", "audio/grammar_11.mp3": "五点半怎么样？", "audio/grammar_12.mp3": "我们星期六见面，怎么样？"};
+  const WARMUPS = [{"audio": "audio/warmup_01.mp3", "zh": "今天几月几号？今天星期几？", "py": "Jīntiān jǐ yuè jǐ hào? Jīntiān xīngqī jǐ?", "en": "What's the date today? What day of the week is it?"}, {"audio": "audio/warmup_02.mp3", "zh": "现在几点？", "py": "Xiànzài jǐ diǎn?", "en": "What time is it now?"}, {"audio": "audio/warmup_03.mp3", "zh": "你星期六有时间吗？", "py": "Nǐ xīngqīliù yǒu shíjiān ma?", "en": "Are you free on Saturday?"}];
+  const D1 = [{"audio": "audio/d1_01.mp3", "speaker": "大卫", "role": "david", "zh": "小美，这个星期六你有时间吗？", "py": "Xiǎoměi, zhège xīngqīliù nǐ yǒu shíjiān ma?", "en": "Xiaomei, are you free this Saturday?"}, {"audio": "audio/d1_02.mp3", "speaker": "小美", "role": "xiaomei", "zh": "有，星期六下午我有空。我们几点见面？", "py": "Yǒu, xīngqīliù xiàwǔ wǒ yǒu kòng. Wǒmen jǐ diǎn jiànmiàn?", "en": "Yes, I'm free on Saturday afternoon. What time shall we meet?"}, {"audio": "audio/d1_03.mp3", "speaker": "大卫", "role": "david", "zh": "下午三点怎么样？", "py": "Xiàwǔ sān diǎn zěnmeyàng?", "en": "How about 3 p.m.?"}, {"audio": "audio/d1_04.mp3", "speaker": "小美", "role": "xiaomei", "zh": "三点我有中文课。五点半怎么样？", "py": "Sān diǎn wǒ yǒu Zhōngwén kè. Wǔ diǎn bàn zěnmeyàng?", "en": "I have Chinese class at 3. How about 5:30?"}, {"audio": "audio/d1_05.mp3", "speaker": "大卫", "role": "david", "zh": "五点半可以。星期六几号？", "py": "Wǔ diǎn bàn kěyǐ. Xīngqīliù jǐ hào?", "en": "5:30 works. What's the date on Saturday?"}, {"audio": "audio/d1_06.mp3", "speaker": "小美", "role": "xiaomei", "zh": "十二月五号。", "py": "Shí'èr yuè wǔ hào.", "en": "December 5th."}, {"audio": "audio/d1_07.mp3", "speaker": "大卫", "role": "david", "zh": "好，十二月五号星期六，下午五点半。", "py": "Hǎo, shí'èr yuè wǔ hào xīngqīliù, xiàwǔ wǔ diǎn bàn.", "en": "Okay: Saturday, December 5th, 5:30 p.m."}, {"audio": "audio/d1_08.mp3", "speaker": "小美", "role": "xiaomei", "zh": "好的，星期六见！", "py": "Hǎo de, xīngqīliù jiàn!", "en": "Great, see you Saturday!"}];
+  const D2 = [{"audio": "audio/d2_01.mp3", "speaker": "小刚", "role": "waiter", "zh": "大卫，你什么时候有空？", "py": "Dàwèi, nǐ shénme shíhou yǒu kòng?", "en": "David, when are you free?"}, {"audio": "audio/d2_02.mp3", "speaker": "大卫", "role": "david", "zh": "星期六下午我有空。你呢？", "py": "Xīngqīliù xiàwǔ wǒ yǒu kòng. Nǐ ne?", "en": "I'm free on Saturday afternoon. And you?"}, {"audio": "audio/d2_03.mp3", "speaker": "小刚", "role": "waiter", "zh": "我星期六上午有课，下午四点以后有空。", "py": "Wǒ xīngqīliù shàngwǔ yǒu kè, xiàwǔ sì diǎn yǐhòu yǒu kòng.", "en": "I have class on Saturday morning; I'm free after 4 p.m."}, {"audio": "audio/d2_04.mp3", "speaker": "大卫", "role": "david", "zh": "我和小美五点半见面。你也来，怎么样？", "py": "Wǒ hé Xiǎoměi wǔ diǎn bàn jiànmiàn. Nǐ yě lái, zěnmeyàng?", "en": "Xiaomei and I are meeting at 5:30. How about you come too?"}, {"audio": "audio/d2_05.mp3", "speaker": "小刚", "role": "waiter", "zh": "好！我们几点吃饭？", "py": "Hǎo! Wǒmen jǐ diǎn chī fàn?", "en": "Great! What time do we eat?"}, {"audio": "audio/d2_06.mp3", "speaker": "大卫", "role": "david", "zh": "七点。吃饭的时候，我们聊天儿！", "py": "Qī diǎn. Chī fàn de shíhou, wǒmen liáotiānr!", "en": "At 7. We'll chat while we eat!"}];
+  const VOCAB = [{"zh": "时间", "py": "shíjiān", "pos": "n.", "en": "time", "col": "有时间", "audio": "audio/vocab_01.mp3"}, {"zh": "星期", "py": "xīngqī", "pos": "n.", "en": "week / day of the week", "col": "星期六", "audio": "audio/vocab_02.mp3"}, {"zh": "点", "py": "diǎn", "pos": "m.", "en": "o'clock", "col": "三点", "audio": "audio/vocab_03.mp3"}, {"zh": "分", "py": "fēn", "pos": "m.", "en": "minute", "col": "十分", "audio": "audio/vocab_04.mp3"}, {"zh": "半", "py": "bàn", "pos": "num.", "en": "half", "col": "五点半", "audio": "audio/vocab_05.mp3"}, {"zh": "几", "py": "jǐ", "pos": "pron.", "en": "how many / what number", "col": "几点？", "audio": "audio/vocab_06.mp3"}, {"zh": "月", "py": "yuè", "pos": "n.", "en": "month", "col": "十二月", "audio": "audio/vocab_07.mp3"}, {"zh": "号", "py": "hào", "pos": "m.", "en": "day of the month", "col": "五号", "audio": "audio/vocab_08.mp3"}, {"zh": "今天", "py": "jīntiān", "pos": "n.", "en": "today", "col": "今天几号？", "audio": "audio/vocab_09.mp3"}, {"zh": "明天", "py": "míngtiān", "pos": "n.", "en": "tomorrow", "col": "明天见", "audio": "audio/vocab_10.mp3"}, {"zh": "上午", "py": "shàngwǔ", "pos": "n.", "en": "morning", "col": "星期六上午", "audio": "audio/vocab_11.mp3"}, {"zh": "下午", "py": "xiàwǔ", "pos": "n.", "en": "afternoon", "col": "下午三点", "audio": "audio/vocab_12.mp3"}, {"zh": "晚上", "py": "wǎnshang", "pos": "n.", "en": "evening", "col": "晚上七点", "audio": "audio/vocab_13.mp3"}, {"zh": "有空", "py": "yǒu kòng", "pos": "vo.", "en": "to be free", "col": "你有空吗？", "audio": "audio/vocab_14.mp3"}, {"zh": "见面", "py": "jiànmiàn", "pos": "vo.", "en": "to meet", "col": "我们见面", "audio": "audio/vocab_15.mp3"}, {"zh": "怎么样", "py": "zěnmeyàng", "pos": "pron.", "en": "how about", "col": "三点怎么样？", "audio": "audio/vocab_16.mp3"}, {"zh": "的时候", "py": "de shíhou", "pos": "phr.", "en": "when ...", "col": "吃饭的时候", "audio": "audio/vocab_17.mp3"}, {"zh": "什么时候", "py": "shénme shíhou", "pos": "pron.", "en": "when", "col": "你什么时候有空？", "audio": "audio/vocab_18.mp3"}, {"zh": "课", "py": "kè", "pos": "n.", "en": "class / lesson", "col": "中文课", "audio": "audio/vocab_19.mp3"}, {"zh": "可以", "py": "kěyǐ", "pos": "v.", "en": "can / okay", "col": "五点半可以", "audio": "audio/vocab_20.mp3"}, {"zh": "以后", "py": "yǐhòu", "pos": "n.", "en": "after / later", "col": "四点以后", "audio": "audio/vocab_21.mp3"}, {"zh": "聊天儿", "py": "liáotiānr", "pos": "vo.", "en": "to chat", "col": "一起聊天儿", "audio": "audio/vocab_22.mp3"}];
+  const BONUS = [{"zh": "星期一", "py": "xīngqīyī", "en": "Monday", "audio": "audio/bonus_01.mp3"}, {"zh": "星期天", "py": "xīngqītiān", "en": "Sunday", "audio": "audio/bonus_02.mp3"}, {"zh": "周末", "py": "zhōumò", "en": "weekend", "audio": "audio/bonus_03.mp3"}, {"zh": "早上", "py": "zǎoshang", "en": "early morning", "audio": "audio/bonus_04.mp3"}, {"zh": "中午", "py": "zhōngwǔ", "en": "noon", "audio": "audio/bonus_05.mp3"}, {"zh": "昨天", "py": "zuótiān", "en": "yesterday", "audio": "audio/bonus_06.mp3"}, {"zh": "后天", "py": "hòutiān", "en": "the day after tomorrow", "audio": "audio/bonus_07.mp3"}, {"zh": "现在", "py": "xiànzài", "en": "now", "audio": "audio/bonus_08.mp3"}];
+  const GRAMMAR = [{"title": "1. 时间顺序：年 → 月 → 号 → 星期 → 点 → 分", "desc": "中文说时间<strong>从大到小</strong>，时间词放在动词<strong>前面</strong>。", "examples": [{"zh": "十二月五号，星期六。", "py": "Shí'èr yuè wǔ hào, xīngqīliù.", "en": "December 5th, Saturday.", "audio": "audio/grammar_01.mp3"}, {"zh": "我们星期六下午五点半见面。", "py": "Wǒmen xīngqīliù xiàwǔ wǔ diǎn bàn jiànmiàn.", "en": "We'll meet Saturday at 5:30 p.m.", "audio": "audio/grammar_02.mp3"}, {"zh": "现在是三点十分。", "py": "Xiànzài shì sān diǎn shí fēn.", "en": "It's 3:10 now.", "audio": "audio/grammar_03.mp3"}]}, {"title": "2. 用「几」提问：几点 / 几号 / 星期几", "desc": "<strong>几</strong> 用来问较小的数字：几点、几月几号、星期几。", "examples": [{"zh": "我们几点见面？", "py": "Wǒmen jǐ diǎn jiànmiàn?", "en": "What time shall we meet?", "audio": "audio/grammar_04.mp3"}, {"zh": "今天几月几号？", "py": "Jīntiān jǐ yuè jǐ hào?", "en": "What's today's date?", "audio": "audio/grammar_05.mp3"}, {"zh": "明天星期几？", "py": "Míngtiān xīngqī jǐ?", "en": "What day is tomorrow?", "audio": "audio/grammar_06.mp3"}]}, {"title": "3. ……的时候 (when…)", "desc": "<strong>……的时候</strong> 放在句首，说明动作发生的时间背景。", "examples": [{"zh": "吃饭的时候，我们聊天儿。", "py": "Chī fàn de shíhou, wǒmen liáotiānr.", "en": "When we eat, we chat.", "audio": "audio/grammar_07.mp3"}, {"zh": "上课的时候，我们说中文。", "py": "Shàngkè de shíhou, wǒmen shuō Zhōngwén.", "en": "In class, we speak Chinese.", "audio": "audio/grammar_08.mp3"}, {"zh": "你有空的时候，我们见面。", "py": "Nǐ yǒu kòng de shíhou, wǒmen jiànmiàn.", "en": "Let's meet when you're free.", "audio": "audio/grammar_09.mp3"}]}, {"title": "4. 提议句：……怎么样？", "desc": "先说建议，再加 <strong>怎么样？</strong> 征求对方意见；回答可用 <strong>好 / 可以 / 不行</strong>。", "examples": [{"zh": "下午三点怎么样？", "py": "Xiàwǔ sān diǎn zěnmeyàng?", "en": "How about 3 p.m.?", "audio": "audio/grammar_10.mp3"}, {"zh": "五点半怎么样？", "py": "Wǔ diǎn bàn zěnmeyàng?", "en": "How about 5:30?", "audio": "audio/grammar_11.mp3"}, {"zh": "我们星期六见面，怎么样？", "py": "Wǒmen xīngqīliù jiànmiàn, zěnmeyàng?", "en": "Let's meet on Saturday. How about it?", "audio": "audio/grammar_12.mp3"}]}];
+  const EX1_BANK = ["号", "几", "半", "怎么样", "的时候"];
+  const EX1 = [{"t": "1. 今天十二月五__。", "ans": ["号"]}, {"t": "2. 我们__点见面？", "ans": ["几"]}, {"t": "3. 五点__，也就是五点三十分。", "ans": ["半"]}, {"t": "4. 下午三点__？", "ans": ["怎么样"]}, {"t": "5. 吃饭__，我们聊天儿。", "ans": ["的时候"]}];
+  const EX2 = [{"tiles": ["几", "见面", "我们", "点", "？"], "ans": "我们几点见面？"}, {"tiles": ["怎么样", "五点", "半", "？"], "ans": "五点半怎么样？"}, {"tiles": ["有", "时间", "我", "星期六", "。"], "ans": "我星期六有时间。"}, {"tiles": ["上午", "有", "课", "我", "星期六", "。"], "ans": "我星期六上午有课。"}, {"tiles": ["的时候", "吃饭", "聊天儿", "我们", "，", "。"], "ans": "吃饭的时候，我们聊天儿。"}];
+  const EX3 = [{"q": "1. 今天星期几？", "ans": "B"}, {"q": "2. 我们下午三点怎么样？", "ans": "A"}, {"q": "3. 你什么时候有空？", "ans": "D"}, {"q": "4. 现在几点？", "ans": "C"}, {"q": "5. 今天几月几号？", "ans": "E"}];
+  const EX3_OPTS = [["A", "A. 不行，我三点有课。"], ["B", "B. 星期五。"], ["C", "C. 现在五点半。"], ["D", "D. 星期六下午。"], ["E", "E. 十二月五号。"]];
+
+
+  // Global Audio Engine (with browser-TTS fallback when MP3s are not generated yet)
+  let currentAudio = new Audio();
+  let currentRate = 1.0;
+  let seqCancelled = true;
+  let activeBtn = null;
+
+  function setSpeed(rate, btn) {
+    currentRate = rate;
+    document.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentAudio.playbackRate = rate;
+    document.querySelectorAll("audio").forEach(a => a.playbackRate = rate);
+  }
+  function toggleLayer(cls, btn) { document.body.classList.toggle(cls); btn.classList.toggle("active"); }
+  function speakFallback(src, onend) {
+    if (!("speechSynthesis" in window) || !TEXT[src]) { if (onend) onend(); return; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(TEXT[src]);
+    u.lang = "zh-CN"; u.rate = currentRate * 0.9;
+    u.onend = () => { if (onend) onend(); };
+    u.onerror = () => { if (onend) onend(); };
+    speechSynthesis.speak(u);
+  }
+  function stopAllAudio() {
+    seqCancelled = true;
+    currentAudio.pause(); currentAudio.currentTime = 0;
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    document.querySelectorAll(".line-card").forEach(c => c.classList.remove("active-line"));
+    if (activeBtn) { activeBtn.classList.remove("playing"); activeBtn = null; }
+  }
+  function playSrc(src, onend) {
+    currentAudio = new Audio(src);
+    currentAudio.playbackRate = currentRate;
+    currentAudio.onended = () => { if (onend) onend(); };
+    currentAudio.onerror = () => speakFallback(src, onend);
+    const p = currentAudio.play();
+    if (p && p.catch) p.catch(() => speakFallback(src, onend));
+  }
+  function playClip(src, btn = null, highlightEl = null) {
+    stopAllAudio();
+    if (btn) { btn.classList.add("playing"); activeBtn = btn; }
+    if (highlightEl) highlightEl.classList.add("active-line");
+    playSrc(src, () => { if (btn) btn.classList.remove("playing"); if (highlightEl) highlightEl.classList.remove("active-line"); });
+  }
+  function playSequence(group) {
+    const data = group === "d1" ? D1 : D2;
+    const cards = document.querySelectorAll(`#${group}-list .line-card`);
+    stopAllAudio();
+    seqCancelled = false;
+    let idx = 0;
+    function next() {
+      if (seqCancelled || idx >= data.length) { cards.forEach(c => c.classList.remove("active-line")); return; }
+      cards.forEach(c => c.classList.remove("active-line"));
+      cards[idx].classList.add("active-line");
+      cards[idx].scrollIntoView({ behavior: "smooth", block: "nearest" });
+      playSrc(data[idx].audio, () => { idx++; setTimeout(next, 350); });
+    }
+    next();
+  }
+
+  document.getElementById("warmup-list").innerHTML = WARMUPS.map(w => `
+    <div class="warmup-item"><div><div class="zh-main">${w.zh}</div><div class="pinyin">${w.py}</div><div class="english">${w.en}</div></div>
+    <button class="play-btn" onclick="playClip('${w.audio}', this)">🔊 听问题</button></div>`).join("");
+
+  function renderDialogue(data, elId) {
+    document.getElementById(elId).innerHTML = data.map(d => `
+      <div class="line-card"><div><span class="speaker-tag role-${d.role}">${d.speaker}</span>
+      <div class="zh-main">${d.zh}</div><div class="pinyin">${d.py}</div><div class="english">${d.en}</div></div>
+      <button class="play-btn" onclick="playClip('${d.audio}', this, this.closest('.line-card'))">🔊</button></div>`).join("");
+  }
+  renderDialogue(D1, "d1-list");
+  renderDialogue(D2, "d2-list");
+
+  let deck = [...VOCAB], cardIdx = 0, flipped = false;
+  function renderCard() {
+    const item = deck[cardIdx]; flipped = false;
+    document.getElementById("fc-front").style.display = "block";
+    document.getElementById("fc-back").style.display = "none";
+    document.getElementById("fc-word").textContent = item.zh;
+    document.getElementById("fc-pinyin-front").textContent = item.py;
+    document.getElementById("fc-word-back").textContent = item.zh;
+    document.getElementById("fc-pinyin-back").textContent = item.py;
+    document.getElementById("fc-pos").textContent = item.pos;
+    document.getElementById("fc-en").textContent = item.en;
+    document.getElementById("fc-col").textContent = "搭配：" + item.col;
+    document.getElementById("fc-counter").textContent = `${cardIdx + 1} / ${deck.length}`;
+  }
+  function flipCard() { flipped = !flipped; document.getElementById("fc-front").style.display = flipped ? "none" : "block"; document.getElementById("fc-back").style.display = flipped ? "block" : "none"; }
+  function prevCard() { cardIdx = (cardIdx - 1 + deck.length) % deck.length; renderCard(); }
+  function nextCard() { cardIdx = (cardIdx + 1) % deck.length; renderCard(); }
+  function shuffleCards() { deck = [...VOCAB].sort(() => Math.random() - 0.5); cardIdx = 0; renderCard(); }
+  function playCurrentCardAudio() { playClip(deck[cardIdx].audio); }
+  renderCard();
+  function switchVocabMode(mode) {
+    document.getElementById("vocab-card-view").style.display = mode === "card" ? "flex" : "none";
+    document.getElementById("vocab-table-view").style.display = mode === "table" ? "block" : "none";
+    document.getElementById("btn-mode-card").classList.toggle("active", mode === "card");
+    document.getElementById("btn-mode-table").classList.toggle("active", mode === "table");
+  }
+  document.getElementById("vocab-tbody").innerHTML = VOCAB.map(v => `
+    <tr><td><strong>${v.zh}</strong></td><td class="pinyin">${v.py}</td><td>${v.pos}</td><td class="english">${v.en}</td><td>${v.col}</td>
+    <td><button class="play-btn" onclick="playClip('${v.audio}', this)">🔊</button></td></tr>`).join("");
+  document.getElementById("bonus-grid").innerHTML = BONUS.map(b => `
+    <div class="bonus-chip" onclick="playClip('${b.audio}')"><span><strong>${b.zh}</strong></span>
+    <span class="pinyin">${b.py}</span><span class="english">(${b.en})</span><span>🔊</span></div>`).join("");
+  document.getElementById("grammar-grid").innerHTML = GRAMMAR.map(g => `
+    <div class="grammar-card"><h3>${g.title}</h3><div style="font-size:14px;">${g.desc}</div>
+    ${g.examples.map(ex => `<div class="ex-row"><div><div style="font-weight:700;">${ex.zh}</div><div class="pinyin">${ex.py}</div><div class="english">${ex.en}</div></div>
+    <button class="play-btn" onclick="playClip('${ex.audio}', this)">🔊</button></div>`).join("")}</div>`).join("");
+
+  // Exercise 1: fill in the blank with a word bank
+  function makeSelect(id) { return `<select id="${id}">${["", ...EX1_BANK].map(o => `<option value="${o}">${o || "—"}</option>`).join("")}</select>`; }
+  document.getElementById("ex1-container").innerHTML = EX1.map((q, i) => {
+    let k = -1; return `<div class="quiz-item">${q.t.replace(/__/g, () => { k++; return " " + makeSelect(`ex1-${i}-${k}`) + " "; })}</div>`;
+  }).join("");
+  function checkEx1() {
+    let correct = 0, total = 0;
+    EX1.forEach((q, i) => q.ans.forEach((a, j) => {
+      total++; const el = document.getElementById(`ex1-${i}-${j}`); const ok = el.value === a;
+      el.style.borderColor = ok ? "#1f7a63" : "#c23b2b"; el.style.background = ok ? "#eaf6f2" : "#fdf0ee"; if (ok) correct++;
+    }));
+    const res = document.getElementById("ex1-result");
+    res.className = "feedback " + (correct === total ? "ok" : "err");
+    res.textContent = `得分：${correct} / ${total}` + (correct === total ? " 🎉 全部正确！" : "（红色框请再检查一下）");
+  }
+
+  // Exercise 2: sentence reordering
+  const ex2State = EX2.map(q => ({ bank: [...q.tiles], chosen: [] }));
+  function renderEx2() {
+    document.getElementById("ex2-container").innerHTML = EX2.map((q, qi) => `
+      <div class="quiz-item" style="margin-bottom:16px;"><div style="font-size:13.5px;font-weight:700;">第 ${qi + 1} 题：</div>
+      <div class="tile-answer">${ex2State[qi].chosen.length === 0 ? '<span style="color:#9ca3af;font-size:13px;">点击下方词块组成句子…</span>' :
+        ex2State[qi].chosen.map((t, ti) => `<button class="word-tile" onclick="moveTile(${qi}, 'chosen', ${ti})">${t}</button>`).join("")}</div>
+      <div class="tile-bank">${ex2State[qi].bank.map((t, ti) => `<button class="word-tile" onclick="moveTile(${qi}, 'bank', ${ti})">${t}</button>`).join("")}</div>
+      <div style="margin-top:6px;display:flex;gap:8px;align-items:center;"><button class="play-btn" onclick="checkEx2(${qi})">检查</button>
+      <button class="play-btn" onclick="resetEx2(${qi})">重置</button><span class="feedback" id="ex2-fb-${qi}"></span></div></div>`).join("");
+  }
+  function moveTile(qi, from, idx) { const s = ex2State[qi]; if (from === "bank") s.chosen.push(s.bank.splice(idx, 1)[0]); else s.bank.push(s.chosen.splice(idx, 1)[0]); renderEx2(); }
+  function resetEx2(qi) { ex2State[qi] = { bank: [...EX2[qi].tiles], chosen: [] }; renderEx2(); }
+  function checkEx2(qi) {
+    const fb = document.getElementById(`ex2-fb-${qi}`);
+    if (ex2State[qi].chosen.join("") === EX2[qi].ans) { fb.className = "feedback ok"; fb.textContent = "✅ 正确！"; }
+    else { fb.className = "feedback err"; fb.textContent = "❌ 再调整一下词序看看。"; }
+  }
+  renderEx2();
+
+  // Exercise 3: matching
+  document.getElementById("ex3-container").innerHTML = EX3.map((item, i) => `
+    <div class="quiz-item" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;">
+    <span>${item.q}</span><select id="ex3-${i}">${[["", "请选择回应…"], ...EX3_OPTS].map(o => `<option value="${o[0]}">${o[1]}</option>`).join("")}</select></div>`).join("");
+  function checkEx3() {
+    let okCount = 0;
+    EX3.forEach((item, i) => {
+      const el = document.getElementById(`ex3-${i}`); const ok = el.value === item.ans;
+      el.style.borderColor = ok ? "#1f7a63" : "#c23b2b"; el.style.background = ok ? "#eaf6f2" : "#fdf0ee"; if (ok) okCount++;
+    });
+    const res = document.getElementById("ex3-result");
+    res.className = "feedback " + (okCount === EX3.length ? "ok" : "err");
+    res.textContent = `得分：${okCount} / ${EX3.length}`;
+  }
+
+
+  const SC = [{"zh": "你想约小美星期六见面，怎么问？", "en": "Ask if she is free on Saturday.", "opts": [{"zh": "星期六你有时间吗？", "ok": true, "fb": "Natural."}, {"zh": "星期六你有几点？", "ok": false, "fb": "几点 asks the hour, not availability."}, {"zh": "你什么时候星期六？", "ok": false, "fb": "Word order is off."}]}, {"zh": "你说「下午三点」，小美说「三点我有课」。你提出新时间：", "en": "Propose a new time.", "opts": [{"zh": "五点半怎么样？", "ok": true, "fb": "Suggestion + 怎么样？"}, {"zh": "五点半吗怎么样？", "ok": false, "fb": "Don't stack 吗 and 怎么样."}, {"zh": "怎么样五点半？", "ok": false, "fb": "怎么样 goes at the end."}]}, {"zh": "小美问：「星期六几号？」你回答：", "en": "She asks for the date.", "opts": [{"zh": "五号十二月。", "ok": false, "fb": "Order is month → day."}, {"zh": "十二月五号。", "ok": true, "fb": "Month before day."}, {"zh": "星期六号五。", "ok": false, "fb": "Not a valid date form."}]}, {"zh": "你想说「吃饭的时候我们聊天儿」：", "en": "Say \"we'll chat while eating.\"", "opts": [{"zh": "的时候吃饭，我们聊天儿。", "ok": false, "fb": "的时候 follows the verb."}, {"zh": "吃饭时候的，我们聊天儿。", "ok": false, "fb": "Wrong word order."}, {"zh": "吃饭的时候，我们聊天儿。", "ok": true, "fb": "V + 的时候, then main clause."}]}];
+  let scAns = SC.map(() => null);
+  function renderSc() {
+    document.getElementById("sc-container").innerHTML = SC.map((s, i) => `
+      <div class="quiz-item"><div style="font-weight:700;">${i + 1}. ${s.zh}</div><div class="english">${s.en}</div>
+      <div class="tile-bank">${s.opts.map((o, j) => `<button class="word-tile" style="${scAns[i] === j ? (o.ok ? 'border-color:#1f7a63;background:#eaf6f2;' : 'border-color:#c23b2b;background:#fdf0ee;') : ''}" onclick="pickSc(${i}, ${j})">${o.zh}</button>`).join("")}</div>
+      <div class="feedback ${scAns[i] === null ? '' : (SC[i].opts[scAns[i]].ok ? 'ok' : 'err')}">${scAns[i] === null ? '' : (SC[i].opts[scAns[i]].ok ? '✅ ' : '❌ ') + SC[i].opts[scAns[i]].fb}</div></div>`).join("");
+    const done = scAns.filter(x => x !== null).length;
+    const ok = scAns.filter((x, i) => x !== null && SC[i].opts[x].ok).length;
+    const el = document.getElementById("sc-score");
+    el.className = "feedback " + (ok === SC.length ? "ok" : "err");
+    el.textContent = done === SC.length ? `得分：${ok} / ${SC.length}` + (ok === SC.length ? " 🎉 任务完成！" : "") : "";
+  }
+  function pickSc(i, j) { scAns[i] = j; renderSc(); }
+  function resetSc() { scAns = SC.map(() => null); renderSc(); }
+  renderSc();
+</script>
+</body>
+</html>
